@@ -1,0 +1,1348 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexGrid Technologies — Enterprise Workforce, Mobility &amp; HRMS Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ink: {
+              950: '#090F1D',
+              900: '#0B1324',
+              800: '#162038',
+              700: '#24314D',
+            },
+            cobalt: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#2563EB',
+              600: '#1D4ED8',
+              700: '#1E40AF',
+            },
+            tealaccent: {
+              500: '#0D9488',
+              600: '#0F766E',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #0b1324;
+      background-color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* Subtle architectural grid background */
+    .bg-arch-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    }
+
+    .bg-arch-grid-dark {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    }
+
+    /* Smooth content reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Client logo marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Subtle SVG pulse */
+    @keyframes pulseLine {
+      0%, 100% { stroke-dashoffset: 24; opacity: 0.45; }
+      50% { stroke-dashoffset: 0; opacity: 1; }
+    }
+
+    .svg-flow {
+      stroke-dasharray: 6 6;
+      animation: pulseLine 3.6s ease-in-out infinite;
+    }
+
+    /* Accordion smooth transition */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    .faq-icon-v {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-icon-v {
+      transform: rotate(90deg);
+      opacity: 0;
+    }
+
+    /* Dropdown transition */
+    .nav-dropdown-panel {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-panel,
+    .nav-dropdown:focus-within .nav-dropdown-panel,
+    .nav-dropdown[data-open="true"] .nav-dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cobalt-600 selection:text-white">
+
+  <main>
+    <!-- =========================================================
+         SECTION 2 — HERO SECTION
+    ========================================================== -->
+    <section id="home" class="relative overflow-hidden border-b border-white/10 bg-[#020306] py-16 text-white lg:py-24">
+      <style>
+        @keyframes heroFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-7px); }
+        }
+        .hero-cloud-float {
+          animation: heroFloat 6s ease-in-out infinite;
+        }
+      </style>
+
+      <!-- Outer Background Layer: Large Flowing Electric Blue & Warm Orange Ribbons -->
+      <svg aria-hidden="true" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" class="pointer-events-none absolute inset-0 h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ribbonBlue" x1="820" y1="0" x2="1440" y2="480" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.22"></stop>
+            <stop offset="48%" stop-color="#2563EB" stop-opacity="0.9"></stop>
+            <stop offset="100%" stop-color="#1E40AF" stop-opacity="0.35"></stop>
+          </linearGradient>
+          <linearGradient id="ribbonOrangeRight" x1="860" y1="300" x2="1440" y2="700" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#EA7B24" stop-opacity="0.22"></stop>
+            <stop offset="48%" stop-color="#F97316" stop-opacity="0.92"></stop>
+            <stop offset="100%" stop-color="#7C2D12" stop-opacity="0.3"></stop>
+          </linearGradient>
+          <linearGradient id="ribbonOrangeLeft" x1="0" y1="250" x2="420" y2="540" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F97316" stop-opacity="0.88"></stop>
+            <stop offset="60%" stop-color="#EA7B24" stop-opacity="0.35"></stop>
+            <stop offset="100%" stop-color="#020306" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+
+        <!-- Left Edge Flowing Warm Orange Ribbon -->
+        <path d="M-60 290C95 255 220 330 340 425C240 485 115 505 -60 460V290Z" fill="url(#ribbonOrangeLeft)"></path>
+        <path d="M-60 345C90 310 205 370 305 445" stroke="#FDBA74" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round"></path>
+
+        <!-- Upper-Right Flowing Electric Blue Ribbon -->
+        <path d="M780 95C980 -45 1200 -5 1340 155C1420 245 1465 265 1510 235V445C1385 485 1245 425 1125 280C1015 145 890 135 780 215V95Z" fill="url(#ribbonBlue)"></path>
+        <path d="M815 140C995 5 1205 45 1345 195C1420 275 1465 295 1505 270" stroke="#38BDF8" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round"></path>
+
+        <!-- Lower-Right Flowing Warm Orange Ribbon -->
+        <path d="M840 400C1000 280 1190 305 1325 435C1410 515 1465 510 1510 475V695C1370 735 1210 675 1085 540C975 420 895 435 840 500V400Z" fill="url(#ribbonOrangeRight)"></path>
+        <path d="M875 430C1020 320 1195 345 1320 465C1400 545 1455 540 1505 505" stroke="#FDBA74" stroke-opacity="0.75" stroke-width="2.2" stroke-linecap="round"></path>
+      </svg>
+
+      <!-- Two Clearly Separated Layered Cards (82-85% Width Container) -->
+      <div class="relative z-10 mx-auto w-[92%] max-w-[1080px] sm:w-[86%] lg:w-[84%]">
+        <div class="relative">
+          <!-- BACK CARD: Visibly Offset Upward & Right with Subtle Blue Gradient & Illuminated Border -->
+          <div aria-hidden="true" class="pointer-events-none absolute inset-0 translate-x-3 -translate-y-4 rounded-3xl border border-[#38BDF8]/45 bg-gradient-to-br from-[#102A4C]/85 via-[#0A172E]/85 to-[#060C18]/95 shadow-[0_0_48px_rgba(37,99,235,0.28)] sm:translate-x-5 sm:-translate-y-5"></div>
+
+          <!-- FRONT CARD: Dark Charcoal/Black Surface, Rounded Corners & Defined Border -->
+          <div class="relative rounded-3xl border border-white/20 bg-[#050811]/95 px-6 py-10 shadow-[0_36px_96px_rgba(0,0,0,0.95)] backdrop-blur-md sm:px-10 sm:py-12 lg:px-12 lg:py-14">
+            <!-- Subtle Inner Corner Rim Ambient Glows -->
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+              <div class="absolute -bottom-20 -right-16 h-[320px] w-[320px] rounded-full opacity-35 blur-3xl" style="background: radial-gradient(circle, rgba(234,123,36,0.55) 0%, transparent 72%);"></div>
+              <div class="absolute -left-16 -top-16 h-[300px] w-[300px] rounded-full opacity-25 blur-3xl" style="background: radial-gradient(circle, rgba(56,189,248,0.4) 0%, transparent 72%);"></div>
+            </div>
+
+            <!-- SECTION 1 — HEADER AND NAVIGATION (Inside Hero Card) -->
+            <header id="site-header" class="relative z-30 mb-8 flex items-center justify-between pb-4 lg:mb-10">
+              <!-- Company Logo -->
+              <a href="#home" class="group inline-flex items-center rounded-xl bg-white/95 px-3 py-1.5 shadow-sm transition-transform duration-200 hover:scale-[1.02] focus:outline-none">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrApxoZH5T0mIXMviUtUBxeWPkJPpZdZGSv5pNmDe_efPfGQfVqB8aIAIVG-bJzsud9yHuNArTY5DWN1DN7NztS2EPAoDvxH-J0AUo3Pp4YTOV7tKa9bQNGXPPdEb60M_g5fyZQlr4X4P7TwDUXbz92Utt_LePUQJZN7lHfmJadhnXT4uljta5Zkz1V5pM7JZnQK7nLARdIQY37pRybbCNiUBjpKpn1vNNMYurqMW4cU2auo6No6oDSX6g" alt="Apokrin" class="h-8 w-auto object-contain" data-stitch-original-src="abc26d7a90e08db1===../../uploads/image-7022d3.png">
+              </a>
+
+              <!-- Desktop Navigation -->
+              <nav aria-label="Primary Navigation" class="hidden items-center gap-7 md:flex">
+                <a href="#home" class="text-sm font-medium text-white transition-colors hover:text-[#EA7B24]">
+                  Home
+                </a>
+                <a href="#about" class="text-sm font-medium text-slate-300 transition-colors hover:text-[#EA7B24]">
+                  About Us
+                </a>
+
+                <!-- Services Dropdown -->
+                <div class="nav-dropdown relative" id="services-dropdown">
+                  <button type="button" id="services-dropdown-btn" aria-expanded="false" aria-haspopup="true" class="flex items-center gap-1.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:text-[#EA7B24] focus:outline-none">
+                    <span>Services</span>
+                    <svg class="h-4 w-4 text-slate-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path>
+                    </svg>
+                  </button>
+
+                  <div class="nav-dropdown-panel absolute left-1/2 top-full z-40 mt-2 w-72 -translate-x-1/2 rounded-xl border border-white/15 bg-[#0B1221] p-2 shadow-2xl shadow-black/70" role="menu">
+                    <a href="#service-staffing" role="menuitem" class="group flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-white/5">
+                      <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-cobalt-600/20 text-sky-400">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                          <circle cx="9" cy="7" r="4"></circle>
+                          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                      </span>
+                      <div>
+                        <p class="text-sm font-semibold text-white group-hover:text-[#EA7B24]">Staffing</p>
+                        <p class="text-xs text-slate-400">Specialized technical talent &amp; delivery teams</p>
+                      </div>
+                    </a>
+
+                    <a href="#service-mobility" role="menuitem" class="group flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-white/5">
+                      <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-teal-500/15 text-teal-400">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                          <path d="M12 18h.01"></path>
+                        </svg>
+                      </span>
+                      <div>
+                        <p class="text-sm font-semibold text-white group-hover:text-[#EA7B24]">Mobility</p>
+                        <p class="text-xs text-slate-400">Secure enterprise mobile &amp; field platforms</p>
+                      </div>
+                    </a>
+
+                    <a href="#service-hrms" role="menuitem" class="group flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-white/5">
+                      <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/10 text-slate-200">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                          <path d="M7 8h10M7 12h6M7 16h4"></path>
+                        </svg>
+                      </span>
+                      <div>
+                        <p class="text-sm font-semibold text-white group-hover:text-[#EA7B24]">HRMS</p>
+                        <p class="text-xs text-slate-400">Unified workforce &amp; payroll intelligence</p>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+
+                <a href="#contact" class="text-sm font-medium text-slate-300 transition-colors hover:text-[#EA7B24]">
+                  Contact
+                </a>
+              </nav>
+
+              <!-- Desktop CTA + Mobile Toggle -->
+              <div class="flex items-center gap-3">
+                <a href="#contact" class="hidden items-center gap-2 rounded-full border border-[#EA7B24] bg-transparent px-5 py-2 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#EA7B24] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#EA7B24] focus:ring-offset-2 focus:ring-offset-[#050811] sm:inline-flex">
+                  <span>Get Started</span>
+                  <svg class="h-4 w-4 text-[#EA7B24] transition-colors group-hover:text-white" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"></path>
+                  </svg>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 md:hidden">
+                  <svg id="mobile-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+                  </svg>
+                  <svg id="mobile-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path>
+                  </svg>
+                </button>
+              </div>
+            </header>
+
+            <!-- Mobile Navigation Panel (Inside Hero Card) -->
+            <div id="mobile-menu" class="relative z-30 mb-6 hidden rounded-2xl border border-white/15 bg-[#0B1221] px-5 pb-5 pt-4 md:hidden">
+              <div class="flex flex-col space-y-1">
+                <a href="#home" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-white/5">
+                  Home
+                </a>
+                <a href="#about" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5">
+                  About Us
+                </a>
+                <div class="rounded-lg bg-white/5 px-3 py-2.5">
+                  <p class="mb-2 font-mono text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                    Services
+                  </p>
+                  <div class="flex flex-col space-y-1.5 pl-2">
+                    <a href="#service-staffing" class="mobile-nav-link text-sm font-medium text-slate-200 hover:text-[#EA7B24]">
+                      Staffing
+                    </a>
+                    <a href="#service-mobility" class="mobile-nav-link text-sm font-medium text-slate-200 hover:text-[#EA7B24]">
+                      Mobility
+                    </a>
+                    <a href="#service-hrms" class="mobile-nav-link text-sm font-medium text-slate-200 hover:text-[#EA7B24]">
+                      HRMS
+                    </a>
+                  </div>
+                </div>
+                <a href="#contact" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5">
+                  Contact
+                </a>
+              </div>
+              <div class="mt-4 border-t border-white/10 pt-4">
+                <a href="#contact" class="mobile-nav-link flex w-full items-center justify-center rounded-full border border-[#EA7B24] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#EA7B24]">
+                  Get Started
+                </a>
+              </div>
+            </div>
+
+            <div class="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
+              <!-- Left Column: Seamless Animated Cloud Infrastructure Extending Beyond Left & Bottom Boundaries -->
+              <div class="reveal is-visible order-2 lg:order-1 lg:col-span-6 lg:-ml-16 lg:-mb-12">
+                <div class="hero-cloud-float relative mx-auto max-w-[540px]">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhiQOgu4ozgBD-uOZtFb3WvtgMi5xrXFM5EH5S8C1Q3ivbLY6sgwAXKOOGLVX-ex2vMzQG8PPGqtgzeDABQwqctb5_H3wJ84IrUTyMhlgq6Eprd5OVs2rMB2xRRLBJ8CCWo6QP3gBDngGmkhC301pjuou08Mive75PwRw8Uqq9aXZMTua1kYE2lEWmGc1M9-bE7rUVS_JRtEVjB-EV91CZtHah2MwtyJgalAbGkKQ9V-kC0oMdOxBcdA" alt="Cloud infrastructure with server towers and interconnected network nodes" class="h-auto w-full object-contain mix-blend-screen [mask-image:radial-gradient(closest-side,black_56%,transparent_97%)]" data-stitch-original-src="4464585ee5b4392a===../../uploads/image-1b3818.png">
+                  <!-- Subtle Animated Orbital Pulse Overlay -->
+                  <svg aria-hidden="true" viewBox="0 0 500 420" class="pointer-events-none absolute inset-0 h-full w-full" fill="none">
+                    <ellipse cx="248" cy="226" rx="220" ry="62" transform="rotate(-8 248 226)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" class="svg-flow"></ellipse>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Right Column: Headline, Supporting Text & CTA Buttons -->
+              <div class="reveal is-visible order-1 lg:order-2 lg:col-span-6">
+                <!-- Main Headline -->
+                <h1 class="font-display text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[46px]">
+                  Driving Digital Transformation with
+                  <span class="text-[#EA7B24]">Advanced IT &amp; Cloud Services</span>
+                </h1>
+
+                <!-- Supporting Text -->
+                <p class="mt-5 font-display text-base font-semibold tracking-tight text-slate-200 sm:text-xl">
+                  Empowering Innovation Across <span class="text-[#EA7B24]">Commercial Sectors</span>
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="mt-8 flex flex-wrap items-center gap-4">
+                  <a href="#services" class="inline-flex items-center gap-2.5 rounded-full border border-[#EA7B24] bg-transparent px-7 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#EA7B24] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#EA7B24] focus:ring-offset-2 focus:ring-offset-[#050811]">
+                    <span>Explore Now</span>
+                    <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"></path>
+                    </svg>
+                  </a>
+                  <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#161E2E] px-7 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-white/30 hover:bg-[#1E293B]">
+                    <span>Get Started</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3 — TRUSTED BY / CLIENT LOGOS
+    ========================================================== -->
+    <section aria-label="Trusted by enterprise partners" class="relative overflow-hidden border-b border-slate-200/80 bg-[#F7F9FC] py-14 text-ink-900">
+      <!-- Subtle Visual Transition from Dark Hero into Light Section -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-[#020306]/10 to-transparent"></div>
+
+      <div class="relative mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="flex items-center justify-center gap-4">
+          <span aria-hidden="true" class="hidden h-px w-16 bg-slate-300/80 sm:block"></span>
+          <p class="text-center font-mono text-xs font-medium uppercase tracking-[0.18em] text-slate-600">
+            Trusted by Forward-Thinking
+            <span class="text-[#EA7B24]">Enterprises &amp; Public Sector Leaders</span>
+          </p>
+          <span aria-hidden="true" class="hidden h-px w-16 bg-slate-300/80 sm:block"></span>
+        </div>
+
+        <div class="marquee-wrapper relative mt-9 overflow-hidden">
+          <!-- Edge Fade Masks -->
+          <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#F7F9FC] to-transparent"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#F7F9FC] to-transparent"></div>
+
+          <div class="marquee-track items-center gap-16">
+            <!-- Set 1 -->
+            <div class="flex items-center gap-16 pr-16">
+              <!-- TOYOTA -->
+              <div class="flex items-center gap-2.5 opacity-80 transition-opacity hover:opacity-100">
+                <svg class="h-6 w-9 text-slate-700" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <ellipse cx="32" cy="20" rx="25" ry="15"></ellipse>
+                  <ellipse cx="32" cy="14" rx="14" ry="6"></ellipse>
+                  <ellipse cx="32" cy="20" rx="6.5" ry="14"></ellipse>
+                </svg>
+                <span class="font-display text-sm font-bold tracking-[0.14em] text-[#DC2626]">
+                  TOYOTA<sup class="text-[8px] text-slate-400">®</sup>
+                </span>
+              </div>
+
+              <!-- IBM -->
+              <div class="flex items-center opacity-80 transition-opacity hover:opacity-100">
+                <span class="font-display text-2xl font-extrabold tracking-[0.06em]" style="background-image: repeating-linear-gradient(to bottom, #1D4ED8 0px, #1D4ED8 2.5px, transparent 2.5px, transparent 4.5px); -webkit-background-clip: text; background-clip: text; color: transparent;">
+                  IBM
+                </span>
+                <span class="ml-0.5 self-end pb-1 text-[8px] font-bold text-[#1D4ED8]">®</span>
+              </div>
+
+              <!-- ADDITECH -->
+              <div class="flex items-center opacity-80 transition-opacity hover:opacity-100">
+                <span class="font-display text-xl font-black italic tracking-tight text-[#EA7B24]">A</span>
+                <span class="-ml-0.5 font-display text-sm font-extrabold italic tracking-wider text-[#DC2626]">DDITECH</span>
+              </div>
+
+              <!-- citibank -->
+              <div class="relative flex items-baseline opacity-80 transition-opacity hover:opacity-100">
+                <svg class="absolute -top-1.5 left-[13px] h-2.5 w-6 text-[#DC2626]" viewBox="0 0 28 10" fill="none" aria-hidden="true">
+                  <path d="M2 9C7 2 21 2 26 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+                </svg>
+                <span class="font-display text-xl font-semibold tracking-tight text-ink-900">citibank</span>
+                <span class="ml-0.5 text-[8px] text-slate-400">®</span>
+              </div>
+
+              <!-- alibris -->
+              <div class="flex items-center gap-1.5 opacity-80 transition-opacity hover:opacity-100">
+                <span class="font-display text-xl font-bold tracking-tight text-ink-900">alibris</span>
+                <svg class="h-4 w-4 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2V5z"></path>
+                  <path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8V5z"></path>
+                </svg>
+              </div>
+
+              <!-- TOYOTA -->
+              <div class="flex items-center gap-2.5 opacity-80 transition-opacity hover:opacity-100">
+                <svg class="h-6 w-9 text-slate-700" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <ellipse cx="32" cy="20" rx="25" ry="15"></ellipse>
+                  <ellipse cx="32" cy="14" rx="14" ry="6"></ellipse>
+                  <ellipse cx="32" cy="20" rx="6.5" ry="14"></ellipse>
+                </svg>
+                <span class="font-display text-sm font-bold tracking-[0.14em] text-[#DC2626]">
+                  TOYOTA<sup class="text-[8px] text-slate-400">®</sup>
+                </span>
+              </div>
+            </div>
+
+            <!-- Set 2 (Duplicate for seamless marquee) -->
+            <div class="flex items-center gap-16 pr-16" aria-hidden="true">
+              <div class="flex items-center gap-2.5 opacity-80">
+                <svg class="h-6 w-9 text-slate-700" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <ellipse cx="32" cy="20" rx="25" ry="15"></ellipse>
+                  <ellipse cx="32" cy="14" rx="14" ry="6"></ellipse>
+                  <ellipse cx="32" cy="20" rx="6.5" ry="14"></ellipse>
+                </svg>
+                <span class="font-display text-sm font-bold tracking-[0.14em] text-[#DC2626]">
+                  TOYOTA<sup class="text-[8px] text-slate-400">®</sup>
+                </span>
+              </div>
+              <div class="flex items-center opacity-80">
+                <span class="font-display text-2xl font-extrabold tracking-[0.06em]" style="background-image: repeating-linear-gradient(to bottom, #1D4ED8 0px, #1D4ED8 2.5px, transparent 2.5px, transparent 4.5px); -webkit-background-clip: text; background-clip: text; color: transparent;">
+                  IBM
+                </span>
+                <span class="ml-0.5 self-end pb-1 text-[8px] font-bold text-[#1D4ED8]">®</span>
+              </div>
+              <div class="flex items-center opacity-80">
+                <span class="font-display text-xl font-black italic tracking-tight text-[#EA7B24]">A</span>
+                <span class="-ml-0.5 font-display text-sm font-extrabold italic tracking-wider text-[#DC2626]">DDITECH</span>
+              </div>
+              <div class="relative flex items-baseline opacity-80">
+                <svg class="absolute -top-1.5 left-[13px] h-2.5 w-6 text-[#DC2626]" viewBox="0 0 28 10" fill="none">
+                  <path d="M2 9C7 2 21 2 26 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+                </svg>
+                <span class="font-display text-xl font-semibold tracking-tight text-ink-900">citibank</span>
+                <span class="ml-0.5 text-[8px] text-slate-400">®</span>
+              </div>
+              <div class="flex items-center gap-1.5 opacity-80">
+                <span class="font-display text-xl font-bold tracking-tight text-ink-900">alibris</span>
+                <svg class="h-4 w-4 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2V5z"></path>
+                  <path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8V5z"></path>
+                </svg>
+              </div>
+              <div class="flex items-center gap-2.5 opacity-80">
+                <svg class="h-6 w-9 text-slate-700" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <ellipse cx="32" cy="20" rx="25" ry="15"></ellipse>
+                  <ellipse cx="32" cy="14" rx="14" ry="6"></ellipse>
+                  <ellipse cx="32" cy="20" rx="6.5" ry="14"></ellipse>
+                </svg>
+                <span class="font-display text-sm font-bold tracking-[0.14em] text-[#DC2626]">
+                  TOYOTA<sup class="text-[8px] text-slate-400">®</sup>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4 — ABOUT US (Editorial Asymmetric Composition)
+    ========================================================== -->
+    <section id="about" class="bg-white py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <!-- Left Editorial Header & 2D Systems Blueprint -->
+          <div class="reveal lg:col-span-5">
+            <span class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-cobalt-600">
+              01 // About Us
+            </span>
+            <h2 class="mt-3 font-display text-3xl font-bold leading-[1.15] tracking-tight text-ink-900 sm:text-4xl">
+              Engineered for Organizations That Cannot Afford Friction.
+            </h2>
+
+            <!-- Supporting 2D Technology Visual -->
+            <div class="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+              <div class="mb-4 flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                  Delivery Model
+                </span>
+                <span class="rounded-full bg-cobalt-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-cobalt-700">
+                  Enterprise Grade
+                </span>
+              </div>
+              <svg viewBox="0 0 360 150" class="h-auto w-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="8" y="14" width="100" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+                <text x="20" y="37" fill="#0B1324" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Advisory</text>
+                <text x="20" y="52" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="8.5">STRATEGY</text>
+
+                <path d="M108 40H130" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3 3"></path>
+
+                <rect x="130" y="14" width="100" height="52" rx="8" fill="#0B1324"></rect>
+                <text x="142" y="37" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Engineering</text>
+                <text x="142" y="52" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="8.5">EXECUTION</text>
+
+                <path d="M230 40H252" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3 3"></path>
+
+                <rect x="252" y="14" width="100" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+                <text x="264" y="37" fill="#0B1324" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Scale</text>
+                <text x="264" y="52" fill="#0D9488" font-family="JetBrains Mono, monospace" font-size="8.5">GOVERNANCE</text>
+
+                <!-- Bottom Continuous Timeline -->
+                <line x1="16" y1="106" x2="344" y2="106" stroke="#CBD5E1" stroke-width="1.5"></line>
+                <circle cx="58" cy="106" r="5" fill="#2563EB"></circle>
+                <circle cx="180" cy="106" r="5" fill="#0B1324"></circle>
+                <circle cx="302" cy="106" r="5" fill="#0D9488"></circle>
+                <text x="58" y="128" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="8.5">DISCOVERY</text>
+                <text x="180" y="128" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="8.5">DEPLOYMENT</text>
+                <text x="302" y="128" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="8.5">CONTINUITY</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Editorial Narrative -->
+          <div class="reveal flex flex-col justify-center lg:col-span-7">
+            <p class="font-display text-xl font-medium leading-relaxed text-ink-900 sm:text-2xl">
+              For nearly two decades, ApexGrid Technologies has partnered with Fortune 500
+              enterprises and public-sector agencies to modernize how people, mobile systems, and
+              human capital operate together.
+            </p>
+
+            <div class="mt-6 space-y-4 text-base leading-relaxed text-slate-600">
+              <p>
+                We bridge the gap between high-stakes enterprise architecture and day-to-day
+                workforce execution. Rather than deploying disconnected point solutions, our teams
+                combine deep domain engineering with rigorous governance—ensuring every platform
+                and talent engagement delivers measurable operational continuity.
+              </p>
+              <p>
+                From compliant federal contracting environments to distributed global enterprises,
+                our multidisciplinary specialists bring clarity to complex transformations.
+              </p>
+            </div>
+
+            <!-- Key Pillars Row -->
+            <div class="mt-8 grid gap-5 border-t border-slate-200 pt-7 sm:grid-cols-2">
+              <div>
+                <h3 class="font-display text-sm font-bold text-ink-900">
+                  Security-First Architecture
+                </h3>
+                <p class="mt-1 text-sm text-slate-600">
+                  Built to meet strict enterprise compliance, auditability, and data residency standards.
+                </p>
+              </div>
+              <div>
+                <h3 class="font-display text-sm font-bold text-ink-900">
+                  Cross-Border Delivery
+                </h3>
+                <p class="mt-1 text-sm text-slate-600">
+                  Dedicated engineering and staffing hubs synchronized across North America, Europe, and APAC.
+                </p>
+              </div>
+            </div>
+
+            <!-- Learn More Button -->
+            <div class="mt-9">
+              <a href="#services" class="group inline-flex items-center gap-2.5 rounded-lg border border-ink-900 bg-white px-6 py-3 text-sm font-semibold text-ink-900 transition-all duration-200 hover:bg-ink-900 hover:text-white">
+                <span>Learn More</span>
+                <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5 — OUR SERVICES (Staffing, Mobility, HRMS)
+    ========================================================== -->
+    <section id="services" class="border-y border-slate-200/80 bg-[#F7F9FC] py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-cobalt-600">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#EA7B24]"></span>
+              02 // Our Services
+            </span>
+            <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
+              Core Enterprise Capabilities
+            </h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
+            Three integrated practice areas engineered to power modern talent acquisition, mobile
+            ecosystems, and unified workforce management.
+          </p>
+        </div>
+
+        <!-- 3 Custom Service Cards -->
+        <div class="mt-14 grid gap-7 lg:grid-cols-3">
+          <!-- CARD 1: STAFFING -->
+          <article id="service-staffing" class="reveal group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cobalt-500/40 hover:shadow-xl hover:shadow-slate-900/5">
+            <div>
+              <!-- Custom 2D Visual Header -->
+              <div class="mb-7 overflow-hidden rounded-xl border border-slate-100 bg-slate-50/90 p-5">
+                <div class="mb-3 flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-medium text-slate-400">01 // TALENT</span>
+                  <span class="h-2 w-2 rounded-full bg-cobalt-600"></span>
+                </div>
+                <svg viewBox="0 0 260 96" class="h-auto w-full" fill="none" aria-hidden="true">
+                  <rect x="8" y="16" width="68" height="64" rx="8" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+                  <circle cx="42" cy="38" r="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"></circle>
+                  <path d="M26 64C26 57.5 33 53 42 53C51 53 58 57.5 58 64" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round"></path>
+
+                  <path d="M76 48H98" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"></path>
+
+                  <rect x="98" y="16" width="68" height="64" rx="8" fill="#0B1324"></rect>
+                  <circle cx="132" cy="38" r="10" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.5"></circle>
+                  <path d="M116 64C116 57.5 123 53 132 53C141 53 148 57.5 148 64" stroke="#60A5FA" stroke-width="1.5" stroke-linecap="round"></path>
+
+                  <path d="M166 48H188" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"></path>
+
+                  <rect x="188" y="16" width="64" height="64" rx="8" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+                  <rect x="200" y="32" width="40" height="6" rx="3" fill="#2563EB"></rect>
+                  <rect x="200" y="45" width="32" height="6" rx="3" fill="#CBD5E1"></rect>
+                  <rect x="200" y="58" width="24" height="6" rx="3" fill="#E2E8F0"></rect>
+                </svg>
+              </div>
+
+              <h3 class="font-display text-2xl font-bold text-ink-900 group-hover:text-cobalt-600 transition-colors">
+                Staffing
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                Strategic technical staffing and dedicated engineering pods that embed seamlessly
+                into your delivery roadmap—vetted for enterprise security, cloud architecture, and
+                domain depth.
+              </p>
+
+              <ul class="mt-6 space-y-2.5 border-t border-slate-100 pt-5 text-sm text-slate-700">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cobalt-600"></span>
+                  <span>Contract, contract-to-hire &amp; direct placement</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cobalt-600"></span>
+                  <span>Cleared specialists for regulated sectors</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cobalt-600"></span>
+                  <span>Rapid team scaling across global time zones</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-2">
+              <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-ink-900 transition-colors group-hover:text-cobalt-600">
+                <span>Request Talent Brief</span>
+                <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- CARD 2: MOBILITY -->
+          <article id="service-mobility" class="reveal group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-tealaccent-500/40 hover:shadow-xl hover:shadow-slate-900/5">
+            <div>
+              <!-- Custom 2D Visual Header -->
+              <div class="mb-7 overflow-hidden rounded-xl border border-slate-100 bg-slate-50/90 p-5">
+                <div class="mb-3 flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-medium text-slate-400">02 // PLATFORMS</span>
+                  <span class="h-2 w-2 rounded-full bg-tealaccent-500"></span>
+                </div>
+                <svg viewBox="0 0 260 96" class="h-auto w-full" fill="none" aria-hidden="true">
+                  <!-- Desktop Frame -->
+                  <rect x="16" y="14" width="136" height="68" rx="8" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+                  <rect x="28" y="26" width="52" height="8" rx="3" fill="#0B1324"></rect>
+                  <rect x="28" y="40" width="112" height="6" rx="3" fill="#E2E8F0"></rect>
+                  <rect x="28" y="52" width="84" height="6" rx="3" fill="#E2E8F0"></rect>
+                  <rect x="28" y="64" width="44" height="8" rx="3" fill="#0D9488"></rect>
+
+                  <!-- Sync Arc -->
+                  <path d="M158 48H182" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="3 3"></path>
+
+                  <!-- Mobile Device Frame -->
+                  <rect x="184" y="10" width="52" height="76" rx="9" fill="#0B1324" stroke="#334155"></rect>
+                  <rect x="193" y="22" width="34" height="18" rx="4" fill="#134E4A"></rect>
+                  <path d="M200 31L206 36L219 25" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <rect x="193" y="48" width="34" height="5" rx="2.5" fill="#334155"></rect>
+                  <rect x="193" y="58" width="24" height="5" rx="2.5" fill="#334155"></rect>
+                  <circle cx="210" cy="76" r="2.5" fill="#64748B"></circle>
+                </svg>
+              </div>
+
+              <h3 class="font-display text-2xl font-bold text-ink-900 group-hover:text-tealaccent-600 transition-colors">
+                Mobility
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                End-to-end enterprise mobility engineering—delivering native iOS, Android, and
+                cross-platform field applications backed by zero-trust authentication and real-time
+                cloud synchronization.
+              </p>
+
+              <ul class="mt-6 space-y-2.5 border-t border-slate-100 pt-5 text-sm text-slate-700">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-tealaccent-500"></span>
+                  <span>Native &amp; cross-platform enterprise apps</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-tealaccent-500"></span>
+                  <span>Offline-first field operations &amp; telemetry</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-tealaccent-500"></span>
+                  <span>MDM integration &amp; encrypted API gateways</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-2">
+              <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-ink-900 transition-colors group-hover:text-tealaccent-600">
+                <span>Explore Mobility Architecture</span>
+                <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- CARD 3: HRMS -->
+          <article id="service-hrms" class="reveal group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-ink-900/30 hover:shadow-xl hover:shadow-slate-900/5">
+            <div>
+              <!-- Custom 2D Visual Header -->
+              <div class="mb-7 overflow-hidden rounded-xl border border-slate-100 bg-slate-50/90 p-5">
+                <div class="mb-3 flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-medium text-slate-400">03 // SYSTEMS</span>
+                  <span class="h-2 w-2 rounded-full bg-ink-900"></span>
+                </div>
+                <svg viewBox="0 0 260 96" class="h-auto w-full" fill="none" aria-hidden="true">
+                  <rect x="14" y="12" width="232" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+                  <!-- Header row -->
+                  <rect x="26" y="22" width="60" height="7" rx="3" fill="#0B1324"></rect>
+                  <rect x="196" y="22" width="38" height="7" rx="3" fill="#DBEAFE"></rect>
+
+                  <!-- Data bars -->
+                  <rect x="26" y="42" width="14" height="30" rx="2" fill="#E2E8F0"></rect>
+                  <rect x="46" y="34" width="14" height="38" rx="2" fill="#93C5FD"></rect>
+                  <rect x="66" y="46" width="14" height="26" rx="2" fill="#E2E8F0"></rect>
+                  <rect x="86" y="28" width="14" height="44" rx="2" fill="#2563EB"></rect>
+                  <rect x="106" y="38" width="14" height="34" rx="2" fill="#0D9488"></rect>
+
+                  <!-- Right list lines -->
+                  <rect x="138" y="40" width="96" height="6" rx="3" fill="#F1F5F9"></rect>
+                  <rect x="138" y="40" width="72" height="6" rx="3" fill="#0B1324"></rect>
+                  <rect x="138" y="54" width="96" height="6" rx="3" fill="#F1F5F9"></rect>
+                  <rect x="138" y="54" width="54" height="6" rx="3" fill="#2563EB"></rect>
+                  <rect x="138" y="68" width="96" height="6" rx="3" fill="#F1F5F9"></rect>
+                  <rect x="138" y="68" width="84" height="6" rx="3" fill="#0D9488"></rect>
+                </svg>
+              </div>
+
+              <h3 class="font-display text-2xl font-bold text-ink-900 group-hover:text-cobalt-600 transition-colors">
+                HRMS
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                Modular Human Resource Management Systems engineered to unify onboarding,
+                multi-region payroll, compliance reporting, and workforce analytics in a single
+                auditable platform.
+              </p>
+
+              <ul class="mt-6 space-y-2.5 border-t border-slate-100 pt-5 text-sm text-slate-700">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-ink-900"></span>
+                  <span>Automated onboarding &amp; lifecycle workflows</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-ink-900"></span>
+                  <span>Multi-jurisdiction payroll &amp; tax compliance</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-ink-900"></span>
+                  <span>Real-time executive workforce intelligence</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-2">
+              <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-ink-900 transition-colors group-hover:text-cobalt-600">
+                <span>View HRMS Capabilities</span>
+                <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6 — COMPANY HIGHLIGHTS / STATISTICS
+    ========================================================== -->
+    <section id="highlights" class="border-b border-slate-200/80 bg-white py-20 text-ink-900 lg:py-24">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="reveal flex flex-col justify-between gap-6 border-b border-slate-200 pb-12 lg:flex-row lg:items-end">
+          <div class="max-w-xl">
+            <span class="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-cobalt-600">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#EA7B24]"></span>
+              03 // Company Highlights
+            </span>
+            <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
+              Measured Scale &amp; Proven Delivery
+            </h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
+            Every engagement is tracked against strict operational SLAs, long-term client
+            retention, and verifiable business outcomes.
+          </p>
+        </div>
+
+        <!-- 4 Statistics Grid -->
+        <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-slate-200">
+          <!-- Stat 1 -->
+          <div class="reveal lg:pr-8">
+            <p class="font-display text-4xl font-extrabold tracking-tight text-ink-900 sm:text-5xl tabular-nums">
+              <span class="stat-number" data-target="98" data-suffix="%">98%</span>
+            </p>
+            <p class="mt-3 text-sm font-semibold text-ink-900">
+              Client Satisfaction
+            </p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">
+              Verified annual enterprise partner retention and delivery score.
+            </p>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="reveal lg:px-8">
+            <p class="font-display text-4xl font-extrabold tracking-tight text-cobalt-600 sm:text-5xl tabular-nums">
+              <span class="stat-number" data-target="1450" data-suffix="+">1,450+</span>
+            </p>
+            <p class="mt-3 text-sm font-semibold text-ink-900">
+              Projects Completed
+            </p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">
+              Production rollouts across cloud, mobility, and workforce systems.
+            </p>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="reveal lg:px-8">
+            <p class="font-display text-4xl font-extrabold tracking-tight text-ink-900 sm:text-5xl tabular-nums">
+              <span class="stat-number" data-target="32" data-suffix>32</span>
+            </p>
+            <p class="mt-3 text-sm font-semibold text-ink-900">
+              Countries Served
+            </p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">
+              Compliant multi-region deployment and distributed staffing coverage.
+            </p>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="reveal lg:pl-8">
+            <p class="font-display text-4xl font-extrabold tracking-tight text-[#EA7B24] sm:text-5xl tabular-nums">
+              <span class="stat-number" data-target="18" data-suffix="+">18+</span>
+            </p>
+            <p class="mt-3 text-sm font-semibold text-ink-900">
+              Years Experience
+            </p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">
+              Nearly two decades of continuous enterprise technology leadership.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7 — FREQUENTLY ASKED QUESTIONS
+    ========================================================== -->
+    <section id="faq" class="bg-[#F7F9FC] py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <!-- Left Sticky Intro -->
+          <div class="reveal lg:col-span-5">
+            <div class="lg:sticky lg:top-28">
+              <span class="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-cobalt-600">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#EA7B24]"></span>
+                04 // Frequently Asked Questions
+              </span>
+              <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
+                Clarity on How We Partner &amp; Deliver
+              </h2>
+              <p class="mt-4 text-base leading-relaxed text-slate-600">
+                Direct answers covering our core service lines, engineering stack, regulated
+                industry experience, government contracting, and career opportunities.
+              </p>
+
+              <div class="mt-8 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm">
+                <p class="text-sm font-semibold text-ink-900">
+                  Have a specific procurement or architecture inquiry?
+                </p>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  Our solutions directors respond to enterprise RFP and technical scoping requests
+                  within one business day.
+                </p>
+                <a href="#contact" class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-cobalt-600 hover:text-cobalt-700">
+                  <span>Contact Solutions Team</span>
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Expandable FAQ Items -->
+          <div class="reveal lg:col-span-7">
+            <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200/90 bg-white px-6 shadow-sm sm:px-8" id="faq-list">
+              <!-- FAQ 1: Services offered -->
+              <div class="faq-item" data-open="true">
+                <button type="button" aria-expanded="true" aria-controls="faq-panel-1" class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left focus:outline-none">
+                  <span class="font-display text-lg font-semibold text-ink-900">
+                    What core services does ApexGrid Technologies offer?
+                  </span>
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 text-ink-900">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <line class="faq-icon-v" x1="12" y1="5" x2="12" y2="19"></line>
+                    </svg>
+                  </span>
+                </button>
+                <div id="faq-panel-1" class="faq-content">
+                  <div class="faq-inner">
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-slate-600 sm:text-base">
+                      We operate across three specialized practices: enterprise technical
+                      <strong>Staffing</strong> (contract, contract-to-hire, and dedicated engineering
+                      pods), custom <strong>Mobility</strong> solutions (native iOS/Android, field
+                      operations, and MDM-integrated applications), and <strong>HRMS</strong>
+                      platforms (onboarding, payroll, compliance, and workforce analytics).
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 2: Technologies -->
+              <div class="faq-item" data-open="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-panel-2" class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left focus:outline-none">
+                  <span class="font-display text-lg font-semibold text-ink-900">
+                    Which technologies and cloud platforms do your teams specialize in?
+                  </span>
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 text-ink-900">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <line class="faq-icon-v" x1="12" y1="5" x2="12" y2="19"></line>
+                    </svg>
+                  </span>
+                </button>
+                <div id="faq-panel-2" class="faq-content">
+                  <div class="faq-inner">
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-slate-600 sm:text-base">
+                      Our architects and engineers work across TypeScript, React, Swift, Kotlin,
+                      Java, Python, and .NET, deployed on AWS, Microsoft Azure, and Google Cloud.
+                      We also integrate seamlessly with enterprise ERP and identity providers
+                      including SAP, Workday, Okta, and Microsoft Entra ID.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 3: Industries -->
+              <div class="faq-item" data-open="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-panel-3" class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left focus:outline-none">
+                  <span class="font-display text-lg font-semibold text-ink-900">
+                    Which industries do you primarily serve?
+                  </span>
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 text-ink-900">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <line class="faq-icon-v" x1="12" y1="5" x2="12" y2="19"></line>
+                    </svg>
+                  </span>
+                </button>
+                <div id="faq-panel-3" class="faq-content">
+                  <div class="faq-inner">
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-slate-600 sm:text-base">
+                      We support high-compliance and operationally complex sectors including
+                      financial services, healthcare and life sciences, global logistics,
+                      telecommunications, energy, and federal/state public-sector agencies.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 4: Government contracting -->
+              <div class="faq-item" data-open="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-panel-4" class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left focus:outline-none">
+                  <span class="font-display text-lg font-semibold text-ink-900">
+                    Do you support government contracting and regulated procurement?
+                  </span>
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 text-ink-900">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <line class="faq-icon-v" x1="12" y1="5" x2="12" y2="19"></line>
+                    </svg>
+                  </span>
+                </button>
+                <div id="faq-panel-4" class="faq-content">
+                  <div class="faq-inner">
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-slate-600 sm:text-base">
+                      Yes. We maintain dedicated public-sector delivery practices equipped for
+                      strict security clearances, FedRAMP-aligned cloud architectures, Section 508
+                      accessibility compliance, and structured prime or sub-contracting vehicles.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 5: Job applications -->
+              <div class="faq-item" data-open="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-panel-5" class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left focus:outline-none">
+                  <span class="font-display text-lg font-semibold text-ink-900">
+                    How can candidates submit job applications or join your talent network?
+                  </span>
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 text-ink-900">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <line class="faq-icon-v" x1="12" y1="5" x2="12" y2="19"></line>
+                    </svg>
+                  </span>
+                </button>
+                <div id="faq-panel-5" class="faq-content">
+                  <div class="faq-inner">
+                    <p class="pb-6 pr-8 text-sm leading-relaxed text-slate-600 sm:text-base">
+                      Engineers, product designers, and enterprise consultants can submit their
+                      profiles directly through our Contact &amp; Talent desk. Our technical
+                      recruiters review every application within 48 hours and match qualified
+                      candidates to active enterprise and government programs.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SECTION 8 — FOOTER
+  ========================================================== -->
+  <footer id="contact" class="border-t border-white/10 bg-ink-950 text-slate-300">
+    <div class="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-20">
+      <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+        <!-- Column 1: Company Logo, Address, Phone, Email -->
+        <div class="lg:col-span-4">
+          <a href="#home" class="inline-flex items-center rounded-xl bg-white/95 px-3 py-1.5 shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrApxoZH5T0mIXMviUtUBxeWPkJPpZdZGSv5pNmDe_efPfGQfVqB8aIAIVG-bJzsud9yHuNArTY5DWN1DN7NztS2EPAoDvxH-J0AUo3Pp4YTOV7tKa9bQNGXPPdEb60M_g5fyZQlr4X4P7TwDUXbz92Utt_LePUQJZN7lHfmJadhnXT4uljta5Zkz1V5pM7JZnQK7nLARdIQY37pRybbCNiUBjpKpn1vNNMYurqMW4cU2auo6No6oDSX6g" alt="Apokrin" class="h-8 w-auto object-contain" data-stitch-original-src="abc26d7a90e08db1===../../uploads/image-7022d3.png">
+          </a>
+
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+            Enterprise staffing, mobility engineering, and unified HRMS platforms built for
+            mission-critical organizations.
+          </p>
+
+          <address class="mt-6 space-y-2.5 text-sm not-italic text-slate-300">
+            <p class="flex items-start gap-2.5">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-cobalt-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>1200 Enterprise Way, Suite 400<br>Reston, VA 20190</span>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <svg class="h-4 w-4 shrink-0 text-cobalt-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <a href="tel:+15550194800" class="transition-colors hover:text-white">
+                +1 (555) 019-4800
+              </a>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <svg class="h-4 w-4 shrink-0 text-cobalt-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <a href="mailto:contact@apexgridtech.com" class="transition-colors hover:text-white">
+                contact@apexgridtech.com
+              </a>
+            </p>
+          </address>
+        </div>
+
+        <!-- Column 2: Useful Links -->
+        <div class="lg:col-span-2 lg:col-start-6">
+          <h3 class="font-mono text-xs font-medium uppercase tracking-[0.16em] text-white">
+            Useful Links
+          </h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li><a href="#home" class="text-slate-400 transition-colors hover:text-white">Home</a></li>
+            <li><a href="#about" class="text-slate-400 transition-colors hover:text-white">About Us</a></li>
+            <li><a href="#highlights" class="text-slate-400 transition-colors hover:text-white">Highlights</a></li>
+            <li><a href="#faq" class="text-slate-400 transition-colors hover:text-white">FAQ</a></li>
+            <li><a href="#contact" class="text-slate-400 transition-colors hover:text-white">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Services Links -->
+        <div class="lg:col-span-2">
+          <h3 class="font-mono text-xs font-medium uppercase tracking-[0.16em] text-white">
+            Services
+          </h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li><a href="#service-staffing" class="text-slate-400 transition-colors hover:text-white">Staffing</a></li>
+            <li><a href="#service-mobility" class="text-slate-400 transition-colors hover:text-white">Mobility</a></li>
+            <li><a href="#service-hrms" class="text-slate-400 transition-colors hover:text-white">HRMS</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Social Media & Connect -->
+        <div class="lg:col-span-3">
+          <h3 class="font-mono text-xs font-medium uppercase tracking-[0.16em] text-white">
+            Connect
+          </h3>
+          <p class="mt-5 text-sm leading-relaxed text-slate-400">
+            Follow our engineering updates, workforce insights, and public-sector announcements.
+          </p>
+          <div class="mt-5 flex items-center gap-3">
+            <a href="#contact" aria-label="LinkedIn" class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-cobalt-500 hover:bg-cobalt-600 hover:text-white">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+            <a href="#contact" aria-label="X / Twitter" class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-cobalt-500 hover:bg-cobalt-600 hover:text-white">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+                <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+              </svg>
+            </a>
+            <a href="#contact" aria-label="GitHub" class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-cobalt-500 hover:bg-cobalt-600 hover:text-white">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Legal Bar -->
+      <div class="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <p>© 2026 ApexGrid Technologies. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#privacy-policy" class="transition-colors hover:text-slate-300">
+            Privacy Policy
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIONS & SUBTLE ANIMATIONS
+  ========================================================== -->
+  <script>
+    (function () {
+      // 1. Sticky header subtle shadow on scroll
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 12) {
+          header.classList.add('shadow-sm');
+        } else {
+          header.classList.remove('shadow-sm');
+        }
+      }, { passive: true });
+
+      // 2. Desktop Services dropdown click/keyboard support
+      const dropdown = document.getElementById('services-dropdown');
+      const dropdownBtn = document.getElementById('services-dropdown-btn');
+      if (dropdown && dropdownBtn) {
+        dropdownBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = dropdown.getAttribute('data-open') === 'true';
+          dropdown.setAttribute('data-open', String(!isOpen));
+          dropdownBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!dropdown.contains(e.target)) {
+            dropdown.setAttribute('data-open', 'false');
+            dropdownBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // 3. Mobile Navigation Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('mobile-icon-open');
+      const iconClose = document.getElementById('mobile-icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (mobileBtn && mobileMenu) {
+        const toggleMobile = (forceClose = false) => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          const nextState = forceClose ? false : !isOpen;
+          mobileMenu.classList.toggle('hidden', !nextState);
+          iconOpen.classList.toggle('hidden', nextState);
+          iconClose.classList.toggle('hidden', !nextState);
+          mobileBtn.setAttribute('aria-expanded', String(nextState));
+        };
+
+        mobileBtn.addEventListener('click', () => toggleMobile());
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => toggleMobile(true));
+        });
+      }
+
+      // 4. FAQ Accordion Interactions
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-open') === 'true';
+          faqItems.forEach((other) => {
+            other.setAttribute('data-open', 'false');
+            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.setAttribute('data-open', 'true');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // 5. Subtle Scroll Reveal
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 6. Subtle Number Count-Up Animation for Statistics
+      const statNumbers = document.querySelectorAll('.stat-number');
+      if ('IntersectionObserver' in window) {
+        const statObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target;
+              const target = parseInt(el.getAttribute('data-target'), 10);
+              const suffix = el.getAttribute('data-suffix') || '';
+              const duration = 900;
+              const startTime = performance.now();
+
+              const tick = (now) => {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(target * eased);
+                el.textContent = current.toLocaleString() + suffix;
+                if (progress < 1) {
+                  requestAnimationFrame(tick);
+                } else {
+                  el.textContent = target.toLocaleString() + suffix;
+                }
+              };
+              requestAnimationFrame(tick);
+              statObserver.unobserve(el);
+            });
+          },
+          { threshold: 0.35 }
+        );
+        statNumbers.forEach((el) => statObserver.observe(el));
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "ApexGrid Technologies",
+  "description": "Enterprise workforce, mobility engineering, and unified HRMS technology solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
