@@ -1,6 +1,6 @@
 export function HeroCloudVisual() {
   return (
-    <div className="relative mx-auto w-full max-w-[740px] select-none bg-transparent">
+    <div className="relative w-full max-w-none select-none bg-transparent">
       {/* Soft Warm Orange Halo */}
       <div
         aria-hidden="true"

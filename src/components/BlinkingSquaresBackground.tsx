@@ -27,8 +27,8 @@ interface BlinkingSquaresBackgroundProps {
 }
 
 export function BlinkingSquaresBackground({
-  squareSize = 26,
-  gap = 8,
+  squareSize = 6,
+  gap = 4,
 }: BlinkingSquaresBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -84,23 +84,21 @@ export function BlinkingSquaresBackground({
           const seed2 = Math.sin(col * 39.346 + row * 11.135) * 24634.6345;
           const rand2 = seed2 - Math.floor(seed2);
 
-          // Bias stronger blue shine subtly toward right/top-right & outer perimeter
+          // Fade in a dense, fine square field from an empty left edge.
           const nx = col / Math.max(cols - 1, 1);
-          const ny = row / Math.max(rows - 1, 1);
-          const directionalBoost = 0.55 + nx * 0.45 + (1 - Math.abs(ny - 0.48)) * 0.2;
+          const directionalBoost = Math.pow(Math.max(0, (nx - 0.34) / 0.66), 1.7);
 
-          const tintIndex =
-            rand2 > 0.84 ? 3 : rand2 > 0.52 ? 2 : rand2 > 0.22 ? 1 : 0;
+          const tintIndex = rand2 > 0.78 ? 3 : rand2 > 0.48 ? 2 : rand2 > 0.2 ? 1 : 0;
 
           nextCells.push({
             col,
             row,
-            baseAlpha: (0.04 + rand * 0.06) * directionalBoost,
+            baseAlpha: (0.11 + rand * 0.12) * directionalBoost,
             phase: rand * Math.PI * 2,
             speed: 0.45 + rand2 * 1.35,
             twinkleThreshold: 0.55 + rand * 0.3,
             tint: tints[tintIndex],
-            isActiveTwinkler: rand > 0.42,
+            isActiveTwinkler: rand > 0.32,
           });
         }
       }
@@ -112,36 +110,7 @@ export function BlinkingSquaresBackground({
       const t = timeMs * 0.001;
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle deep electric-blue ambient backdrop bloom behind the grid
-      const bgGlowRight = ctx.createRadialGradient(
-        width * 0.84,
-        height * 0.34,
-        10,
-        width * 0.84,
-        height * 0.34,
-        Math.max(width, height) * 0.52
-      );
-      bgGlowRight.addColorStop(0, 'rgba(14, 165, 233, 0.22)');
-      bgGlowRight.addColorStop(0.45, 'rgba(37, 99, 235, 0.11)');
-      bgGlowRight.addColorStop(1, 'rgba(2, 5, 13, 0)');
-      ctx.fillStyle = bgGlowRight;
-      ctx.fillRect(0, 0, width, height);
-
-      const bgGlowBottom = ctx.createRadialGradient(
-        width * 0.78,
-        height * 0.85,
-        10,
-        width * 0.78,
-        height * 0.85,
-        Math.max(width, height) * 0.42
-      );
-      bgGlowBottom.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
-      bgGlowBottom.addColorStop(0.5, 'rgba(30, 64, 175, 0.08)');
-      bgGlowBottom.addColorStop(1, 'rgba(2, 5, 13, 0)');
-      ctx.fillStyle = bgGlowBottom;
-      ctx.fillRect(0, 0, width, height);
-
-      const radius = 5;
+      const radius = 0;
 
       for (let i = 0; i < cells.length; i++) {
         const cell = cells[i];
@@ -151,9 +120,9 @@ export function BlinkingSquaresBackground({
         // Soft directional edge fade near extreme top/bottom/left corners
         const nx = (x + squareSize * 0.5) / width;
         const ny = (y + squareSize * 0.5) / height;
-        const edgeFadeX = Math.min(1, Math.min(nx * 5.2, (1 - nx) * 4.2 + 0.35));
-        const edgeFadeY = Math.min(1, Math.min(ny * 4.5 + 0.2, (1 - ny) * 4.5 + 0.2));
-        const mask = Math.max(0.18, edgeFadeX * edgeFadeY);
+        const edgeFadeY = Math.min(1, Math.min(ny * 6 + 0.35, (1 - ny) * 6 + 0.35));
+        const rightwardDensity = Math.pow(Math.max(0, (nx - 0.34) / 0.66), 1.7);
+        const mask = edgeFadeY * rightwardDensity;
 
         let blink = 0;
         if (cell.isActiveTwinkler) {
@@ -175,14 +144,14 @@ export function BlinkingSquaresBackground({
           const dy = y + squareSize * 0.5 - pointerY;
           const dist = Math.hypot(dx, dy);
           if (dist < 170) {
-            hoverBoost = Math.pow(1 - dist / 170, 2) * 0.55;
+            hoverBoost = Math.pow(1 - dist / 170, 2) * 0.55 * rightwardDensity;
           }
         }
 
         const intensity = Math.min(1, blink + hoverBoost);
         const shade = BLUE_SHADES[cell.tint];
         const [r, g, b] = shade.fill;
-        const alpha = (cell.baseAlpha + intensity * 0.72) * mask;
+        const alpha = (cell.baseAlpha + intensity * 0.62) * mask;
 
         // Draw subtle resting square outline / body
         ctx.beginPath();
@@ -191,20 +160,20 @@ export function BlinkingSquaresBackground({
         if (intensity > 0.25) {
           ctx.save();
           ctx.shadowColor = shade.glow;
-          ctx.shadowBlur = 10 + intensity * 18;
+          ctx.shadowBlur = 2 + intensity * 5;
           ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
           ctx.fill();
 
           // Crisp bright cyan-white top-edge specular shine on glowing squares
-          ctx.strokeStyle = `rgba(186, 230, 253, ${(intensity * 0.78 * mask).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(125, 211, 252, ${(intensity * 0.42 * mask).toFixed(3)})`;
           ctx.lineWidth = 1;
           ctx.stroke();
           ctx.restore();
         } else {
           ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
           ctx.fill();
-          ctx.strokeStyle = `rgba(56, 189, 248, ${(0.075 * mask).toFixed(3)})`;
-          ctx.lineWidth = 0.75;
+          ctx.strokeStyle = `rgba(56, 189, 248, ${(0.035 * mask).toFixed(3)})`;
+          ctx.lineWidth = 0.35;
           ctx.stroke();
         }
       }

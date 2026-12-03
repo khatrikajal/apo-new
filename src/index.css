@@ -57,8 +57,7 @@
     transition: none;
   }
   .hero-cloud-float,
-  .svg-flow,
-  .marquee-track {
+  .svg-flow {
     animation: none !important;
   }
 }
@@ -76,26 +75,6 @@
 
 .hero-cloud-float {
   animation: heroFloat 6s ease-in-out infinite;
-}
-
-/* Client logo marquee */
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 32s linear infinite;
-}
-
-.marquee-wrapper:hover .marquee-track {
-  animation-play-state: paused;
 }
 
 /* Subtle SVG orbital pulse */

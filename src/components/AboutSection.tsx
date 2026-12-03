@@ -1,133 +1,142 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+
+const serviceSlides = [
+  {
+    title: 'IT Consulting',
+    image: '/images/about-consulting.svg',
+    alt: 'Technology team collaborating around a workstation',
+  },
+  {
+    title: 'Cloud Solutions',
+    image: '/images/about-cloud.svg',
+    alt: 'Cloud infrastructure server racks',
+  },
+  {
+    title: 'AI & Data Analytics',
+    image: '/images/about-analytics.svg',
+    alt: 'Laptop displaying a software development workspace',
+  },
+  {
+    title: 'Cybersecurity',
+    image: '/images/about-security.svg',
+    alt: 'Abstract digital security network visualization',
+  },
+];
+
 export function AboutSection() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const intervalId = window.setInterval(
+      () => setActiveSlide((current) => (current + 1) % serviceSlides.length),
+      5000
+    );
+    return () => window.clearInterval(intervalId);
+  }, [prefersReducedMotion]);
+
+  const changeSlide = (direction: number) => {
+    setActiveSlide((current) => (current + direction + serviceSlides.length) % serviceSlides.length);
+  };
+
   return (
-    <section id="about" className="bg-white py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Editorial Header & 2D Systems Blueprint */}
-          <div className="reveal lg:col-span-5">
-            <span className="font-mono text-xs font-medium tracking-[0.14em] text-cobalt-600">
-              01. About Us
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.15] tracking-tight text-ink-900 [text-wrap:balance] sm:text-4xl">
-              Engineered for Organizations That Cannot Afford Friction.
-            </h2>
+    <section id="about" className="overflow-hidden border-y border-slate-200/80 bg-[#F7F9FC] py-20 text-ink-900 lg:py-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
+        {/* Animated image stack, inspired by Aceternity animated testimonials. */}
+        <div className="reveal order-2 lg:order-1 lg:col-span-5">
+          <div className="relative mx-auto aspect-[0.93] w-full max-w-[490px]">
+            <div aria-hidden="true" className="absolute inset-4 translate-x-5 translate-y-5 rounded-[28px] bg-blue-200/70" />
+            <div aria-hidden="true" className="absolute inset-2 translate-x-2.5 translate-y-2.5 rounded-[28px] bg-indigo-200/70" />
 
-            {/* Supporting 2D Technology Visual */}
-            <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">
-              <div className="mb-4 flex items-center justify-between text-xs">
-                <span className="font-mono text-[11px] tracking-wider text-slate-500">
-                  Delivery Model
-                </span>
-                <span className="font-mono text-[11px] font-medium text-cobalt-700">
-                  Enterprise Grade
-                </span>
-              </div>
-              <svg viewBox="0 0 360 150" className="h-auto w-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect x="8" y="14" width="100" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
-                <text x="20" y="37" fill="#0B1324" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="11" fontWeight="700">
-                  Advisory
-                </text>
-                <text x="20" y="52" fill="#64748B" fontFamily="JetBrains Mono, monospace" fontSize="8.5">
-                  STRATEGY
-                </text>
-
-                <path d="M108 40H130" stroke="#2563EB" strokeWidth="1.5" strokeDasharray="3 3" />
-
-                <rect x="130" y="14" width="100" height="52" rx="8" fill="#0B1324" />
-                <text x="142" y="37" fill="#FFFFFF" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="11" fontWeight="700">
-                  Engineering
-                </text>
-                <text x="142" y="52" fill="#93C5FD" fontFamily="JetBrains Mono, monospace" fontSize="8.5">
-                  EXECUTION
-                </text>
-
-                <path d="M230 40H252" stroke="#2563EB" strokeWidth="1.5" strokeDasharray="3 3" />
-
-                <rect x="252" y="14" width="100" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
-                <text x="264" y="37" fill="#0B1324" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="11" fontWeight="700">
-                  Scale
-                </text>
-                <text x="264" y="52" fill="#0D9488" fontFamily="JetBrains Mono, monospace" fontSize="8.5">
-                  GOVERNANCE
-                </text>
-
-                {/* Bottom Continuous Timeline */}
-                <line x1="16" y1="106" x2="344" y2="106" stroke="#CBD5E1" strokeWidth="1.5" />
-                <circle cx="58" cy="106" r="5" fill="#2563EB" />
-                <circle cx="180" cy="106" r="5" fill="#0B1324" />
-                <circle cx="302" cy="106" r="5" fill="#0D9488" />
-                <text x="58" y="128" textAnchor="middle" fill="#475569" fontFamily="JetBrains Mono, monospace" fontSize="8.5">
-                  DISCOVERY
-                </text>
-                <text x="180" y="128" textAnchor="middle" fill="#475569" fontFamily="JetBrains Mono, monospace" fontSize="8.5">
-                  DEPLOYMENT
-                </text>
-                <text x="302" y="128" textAnchor="middle" fill="#475569" fontFamily="JetBrains Mono, monospace" fontSize="8.5">
-                  CONTINUITY
-                </text>
-              </svg>
-            </div>
+            <AnimatePresence initial={false} mode="sync">
+              {[2, 1, 0].map((depth) => {
+                const slide = serviceSlides[(activeSlide + depth) % serviceSlides.length];
+                const isActive = depth === 0;
+                return (
+                  <motion.div
+                    key={`${activeSlide}-${depth}`}
+                    initial={{ opacity: 0, x: 48, scale: 0.9, rotate: 4 }}
+                    animate={{
+                      opacity: isActive ? 1 : 0.36,
+                      x: depth * 12,
+                      y: depth * 12,
+                      scale: 1 - depth * 0.055,
+                      rotate: depth * 1.5,
+                    }}
+                    exit={{ opacity: 0, x: -36, scale: 0.92, rotate: -3 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 overflow-hidden rounded-[28px] bg-slate-900 shadow-[0_24px_70px_rgba(15,23,42,0.2)]"
+                    style={{ zIndex: 3 - depth }}
+                    aria-hidden={!isActive}
+                  >
+                    <img
+                      src={slide.image}
+                      alt={isActive ? slide.alt : ''}
+                      className="h-full w-full object-cover"
+                      loading={isActive ? 'eager' : 'lazy'}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#071225]/90 via-[#071225]/10 to-transparent" />
+                    {isActive && (
+                      <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-200">
+                          Apokrin LLC · Technology solutions
+                        </span>
+                        <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">{slide.title}</h3>
+                        <div className="mt-5 flex items-center gap-2" aria-label={`Image ${activeSlide + 1} of ${serviceSlides.length}`}>
+                          {serviceSlides.map((item, index) => (
+                            <span
+                              key={item.title}
+                              className={`h-1.5 rounded-full transition-all ${index === activeSlide ? 'w-7 bg-white' : 'w-1.5 bg-white/50'}`}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
           </div>
 
-          {/* Right Editorial Narrative */}
-          <div className="reveal flex flex-col justify-center lg:col-span-7">
-            <p className="font-display text-xl font-medium leading-relaxed text-ink-900 sm:text-2xl">
-              For nearly two decades, ApexGrid Technologies has partnered with Fortune 500 enterprises and
-              public-sector agencies to modernize how people, mobile systems, and human capital operate
-              together.
-            </p>
-
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600">
-              <p>
-                We bridge the gap between high-stakes enterprise architecture and day-to-day workforce
-                execution. Rather than deploying disconnected point solutions, our teams combine deep domain
-                engineering with rigorous governance—ensuring every platform and talent engagement delivers
-                measurable operational continuity.
-              </p>
-              <p>
-                From compliant federal contracting environments to distributed global enterprises, our
-                multidisciplinary specialists bring clarity to complex transformations.
-              </p>
-            </div>
-
-            {/* Key Pillars Row */}
-            <div className="mt-8 grid gap-5 border-t border-slate-200 pt-7 sm:grid-cols-2">
-              <div>
-                <h3 className="font-display text-sm font-bold text-ink-900">Security-First Architecture</h3>
-                <p className="mt-1 text-sm text-slate-600">
-                  Built to meet strict enterprise compliance, auditability, and data residency standards.
-                </p>
-              </div>
-              <div>
-                <h3 className="font-display text-sm font-bold text-ink-900">Cross-Border Delivery</h3>
-                <p className="mt-1 text-sm text-slate-600">
-                  Dedicated engineering and staffing hubs synchronized across North America, Europe, and APAC.
-                </p>
-              </div>
-            </div>
-
-            {/* Learn More Button */}
-            <div className="mt-9">
-              <a
-                href="#services"
-                className="group inline-flex items-center gap-2.5 rounded-lg border border-ink-900 bg-white px-6 py-3 text-sm font-semibold text-ink-900 transition-all duration-200 hover:bg-ink-900 hover:text-white whitespace-nowrap shrink-0"
-              >
-                <span>Learn More</span>
-                <svg
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </a>
-            </div>
+          <div className="mt-7 flex justify-center gap-3 lg:justify-start">
+            <button
+              type="button"
+              onClick={() => changeSlide(-1)}
+              aria-label="Previous technology image"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition-colors hover:border-blue-500 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <svg className="h-4 w-4 rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clipRule="evenodd" /></svg>
+            </button>
+            <button
+              type="button"
+              onClick={() => changeSlide(1)}
+              aria-label="Next technology image"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition-colors hover:border-blue-500 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clipRule="evenodd" /></svg>
+            </button>
           </div>
+        </div>
+
+        {/* Copy transcribed from the supplied About Us reference image. */}
+        <div className="reveal order-1 lg:order-2 lg:col-span-7">
+          <span className="font-mono text-xs font-medium tracking-[0.14em] text-cobalt-600">01. About Us</span>
+
+          <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold leading-[1.15] tracking-tight text-ink-900 [text-wrap:balance] sm:text-4xl">
+            Empowering Digital Transformation Through{' '}
+            <span className="text-cobalt-600">Intelligent IT Solutions</span>
+          </h2>
+
+          <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            Apokrin LLC delivers innovative IT solutions and intelligent technology services to help businesses grow, streamline operations, and stay competitive. We specialize in IT consulting, cloud solutions, AI-driven transformation, data analytics, cybersecurity, and scalable infrastructure. Our tailored strategies empower organizations to solve complex challenges, modernize systems, and embrace digital transformation with confidence. With Apokrin LLC as your technology partner, you gain future-ready solutions designed to drive sustainable success in today’s evolving market.
+          </p>
+
+          <a href="#services" className="group mt-8 inline-flex items-center gap-2.5 rounded-lg border border-ink-900 bg-white px-6 py-3 text-sm font-semibold text-ink-900 transition-all duration-200 hover:bg-ink-900 hover:text-white">
+            Learn More About Us
+            <svg className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clipRule="evenodd" /></svg>
+          </a>
         </div>
       </div>
     </section>

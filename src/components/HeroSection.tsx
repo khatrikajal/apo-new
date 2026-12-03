@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ServiceCategory } from '../data/landingData';
 import { BlinkingSquaresBackground } from './BlinkingSquaresBackground';
 import { BrandLogo } from './BrandLogo';
@@ -80,8 +82,10 @@ export function HeroSection({ onOpenInquiry }: HeroSectionProps) {
 
   const cardGlowRef = useRef<HTMLDivElement>(null);
 
-  // Reversible, fast single-scroll pinned animation (0% floating <-> 100% full-viewport)
+  // Reversible, scroll-linked hero expansion with a short, natural scroll range.
   useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
     if (!enableScrollAnim) {
       [
         ribbonsRef,
@@ -95,21 +99,9 @@ export function HeroSection({ onOpenInquiry }: HeroSectionProps) {
       ].forEach((ref) => {
         if (ref.current) ref.current.removeAttribute('style');
       });
+      innerContentRef.current?.querySelector<HTMLElement>('#site-header')?.removeAttribute('style');
       return;
     }
-
-    let rafId = 0;
-    let targetProgress = 0;
-    let currentProgress = 0;
-    let isSnapping = false;
-    let snapCooldownUntil = 0;
-
-    // Timed cubic-out animation state for crisp single-scroll expansion/collapse
-    let tweenActive = false;
-    let tweenStartTime = 0;
-    let tweenFrom = 0;
-    let tweenTo = 0;
-    const TWEEN_DURATION_MS = 340;
 
     const applyProgress = (p: number) => {
       const clamped = clamp(p, 0, 1);
@@ -123,6 +115,7 @@ export function HeroSection({ onOpenInquiry }: HeroSectionProps) {
       const borderOpacity = clamped < 0.8 ? lerp(1, 0.35, clamped / 0.8) : lerp(0.35, 0, (clamped - 0.8) / 0.2);
       const padX = lerp(34, 56, clamped);
       const padY = lerp(26, 42, clamped);
+      const navScale = lerp(1, 1.25, clamped);
 
       if (cardRef.current) {
         cardRef.current.style.width = `${widthVw}vw`;
@@ -153,6 +146,15 @@ export function HeroSection({ onOpenInquiry }: HeroSectionProps) {
         innerContentRef.current.style.paddingBottom = `${padY}px`;
       }
 
+      // Keep the navigation comfortably readable as the hero expands.
+      const header = innerContentRef.current?.querySelector<HTMLElement>('#site-header');
+      if (header) {
+        header.style.transform = `scale(${navScale})`;
+        header.style.transformOrigin = 'center top';
+        header.style.width = `${100 / navScale}%`;
+        header.style.alignSelf = 'center';
+      }
+
       // 2. Background ribbons gradually recede as card reaches full viewport
       if (ribbonsRef.current) {
         const ribbonOpacity =
@@ -162,140 +164,36 @@ export function HeroSection({ onOpenInquiry }: HeroSectionProps) {
         ribbonsRef.current.style.transform = `scale(${ribbonScale})`;
       }
 
-      // 3. Enlarged cloud infrastructure sits larger & lower, overlapping left & bottom edges at 0%
-      //    and glides smoothly completely inside the expanded full-screen hero at 100%
+      // 3. Let the illustration fill and bleed past the left half of the card.
       if (cloudRef.current) {
-        const cx = lerp(-22, -2, clamped);
-        const cy = lerp(24, 3, clamped);
-        const cScale = lerp(1.38, 1.12, clamped);
-        cloudRef.current.style.transform = `translate3d(${cx}%, ${cy}%, 0) scale(${cScale})`;
+        const cloudScale = lerp(1.38, 0.96, clamped);
+        const cloudX = lerp(-28, 6, clamped);
+        cloudRef.current.style.transform = `translate3d(${cloudX}%, 2%, 0) scale(${cloudScale})`;
+        cloudRef.current.style.transformOrigin = 'center center';
       }
 
-      // 4. Right-side text sits tightly beside the cloud at 0% and opens gracefully at 100%
+      // 4. Keep the copy positioned beside the illustration as the card expands.
       if (textRef.current) {
-        const tx = lerp(-10, 14, clamped);
+        const tx = lerp(-44, -42, clamped);
         textRef.current.style.transform = `translate3d(${tx}px, 0, 0)`;
       }
     };
 
-    const getScrollableDistance = (): number => {
-      const section = sectionRef.current;
-      if (!section) return 0;
-      return Math.max(section.offsetHeight - window.innerHeight, 0);
-    };
+    const section = sectionRef.current;
+    if (!section) return;
 
-    const computeScrollProgress = (): number => {
-      const section = sectionRef.current;
-      if (!section) return 0;
-      const rect = section.getBoundingClientRect();
-      const scrollableDistance = getScrollableDistance();
-      if (scrollableDistance <= 0) return 0;
-      return clamp(-rect.top / scrollableDistance, 0, 1);
-    };
-
-    const tick = (now: number) => {
-      if (tweenActive) {
-        const elapsed = now - tweenStartTime;
-        const t = clamp(elapsed / TWEEN_DURATION_MS, 0, 1);
-        const eased = 1 - Math.pow(1 - t, 3);
-        currentProgress = lerp(tweenFrom, tweenTo, eased);
-        applyProgress(currentProgress);
-
-        if (t < 1) {
-          rafId = requestAnimationFrame(tick);
-        } else {
-          currentProgress = tweenTo;
-          targetProgress = tweenTo;
-          applyProgress(currentProgress);
-          tweenActive = false;
-          isSnapping = false;
-          rafId = 0;
-        }
-        return;
-      }
-
-      const delta = targetProgress - currentProgress;
-      if (Math.abs(delta) > 0.001) {
-        currentProgress += delta * 0.36;
-        applyProgress(currentProgress);
-        rafId = requestAnimationFrame(tick);
-      } else {
-        currentProgress = targetProgress;
-        applyProgress(currentProgress);
-        rafId = 0;
-      }
-    };
-
-    const triggerSnap = (toProgress: 0 | 1) => {
-      const scrollableDistance = getScrollableDistance();
-      if (scrollableDistance <= 0) return;
-
-      isSnapping = true;
-      snapCooldownUntil = performance.now() + 420;
-      tweenActive = true;
-      tweenStartTime = performance.now();
-      tweenFrom = currentProgress;
-      tweenTo = toProgress;
-      targetProgress = toProgress;
-
-      // Sync scrollY immediately while sticky hero stays pinned seamlessly at top: 0
-      window.scrollTo({ top: toProgress === 1 ? scrollableDistance : 0, behavior: 'instant' });
-
-      if (!rafId) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
-
-    const onWheel = (e: WheelEvent) => {
-      const now = performance.now();
-      const scrollableDistance = getScrollableDistance();
-      if (scrollableDistance <= 0) return;
-
-      // Absorb residual momentum while a single-scroll snap is finishing
-      if (now < snapCooldownUntil) {
-        if (window.scrollY <= scrollableDistance + 16) {
-          e.preventDefault();
-        }
-        return;
-      }
-
-      // Single scroll DOWN at hero top -> fast full expansion to 100%
-      if (e.deltaY > 4 && window.scrollY < scrollableDistance - 6 && currentProgress < 0.95) {
-        e.preventDefault();
-        triggerSnap(1);
-        return;
-      }
-
-      // Single scroll UP while at expanded hero -> fast collapse back to floating card (0%)
-      if (e.deltaY < -4 && window.scrollY <= scrollableDistance + 14 && currentProgress > 0.05) {
-        e.preventDefault();
-        triggerSnap(0);
-      }
-    };
-
-    const onScrollOrResize = () => {
-      if (isSnapping) return;
-      tweenActive = false;
-      targetProgress = computeScrollProgress();
-      if (!rafId) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
-
-    // Sync immediately to initial scroll position
-    targetProgress = computeScrollProgress();
-    currentProgress = targetProgress;
-    applyProgress(currentProgress);
-
-    window.addEventListener('wheel', onWheel, { passive: false });
-    window.addEventListener('scroll', onScrollOrResize, { passive: true });
-    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    applyProgress(0);
+    const trigger = ScrollTrigger.create({
+      trigger: section,
+      start: 'top top',
+      end: '+=40vh',
+      scrub: true,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => applyProgress(self.progress),
+    });
 
     return () => {
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('scroll', onScrollOrResize);
-      window.removeEventListener('resize', onScrollOrResize);
-      if (rafId) cancelAnimationFrame(rafId);
+      trigger.kill();
     };
   }, [enableScrollAnim]);
 
@@ -304,7 +202,7 @@ export function HeroSection({ onOpenInquiry }: HeroSectionProps) {
       id="home"
       ref={sectionRef}
       className={`relative w-full bg-[#02050D] text-white ${
-        enableScrollAnim ? 'h-[118svh]' : 'min-h-[100svh]'
+        enableScrollAnim ? 'h-[140svh]' : 'min-h-[100svh]'
       }`}
     >
       {/* Sticky Pinned Viewport Container during 0-100% Scroll Expansion */}
@@ -321,7 +219,7 @@ export function HeroSection({ onOpenInquiry }: HeroSectionProps) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
         >
-          <BlinkingSquaresBackground squareSize={26} gap={8} />
+          <BlinkingSquaresBackground squareSize={6} gap={4} />
         </div>
 
         {/* MAIN EXPANDING HERO CARD CONTAINER (shifted slightly left at 0%, overflow-visible so Cloud breaks outside) */}
@@ -667,42 +565,45 @@ export function HeroSection({ onOpenInquiry }: HeroSectionProps) {
 
             {/* HERO SPLIT CONTENT (Vertically Centered Inside Expanding Card) */}
             <div className="relative z-20 flex flex-1 items-center overflow-visible">
-              <div className="grid w-full items-center gap-6 overflow-visible lg:grid-cols-12 lg:gap-2">
-                {/* Left Column: Enlarged Independent Floating Cloud Infrastructure Overlapping Left & Bottom Edges */}
-                <div className="relative z-20 order-2 overflow-visible lg:order-1 lg:col-span-6">
+              <div className="relative grid h-full w-full items-center gap-6 overflow-visible lg:grid-cols-12 lg:gap-0">
+                {/* Oversized illustration bleeds off the card's left edge, like the reference. */}
+                <div className="pointer-events-none absolute inset-y-[-4%] left-[-8%] z-20 hidden w-[50%] items-center overflow-visible lg:flex">
                   <div
                     ref={cloudRef}
-                    className={`relative overflow-visible will-change-transform ${
-                      enableScrollAnim
-                        ? ''
-                        : 'lg:-translate-x-[22%] lg:translate-y-[24%] lg:scale-[1.35]'
-                    }`}
+                    className="relative w-full overflow-visible will-change-transform"
                   >
                     <HeroCloudVisual />
                   </div>
                 </div>
 
+                {/* Keep the illustration in normal flow on narrow screens. */}
+                <div className="relative z-20 order-2 overflow-visible lg:hidden">
+                  <HeroCloudVisual />
+                </div>
+
                 {/* Right Column: Crisp Headline, Description & Action Buttons */}
                 <div
                   ref={textRef}
-                  className="relative z-30 order-1 will-change-transform lg:order-2 lg:col-span-6 lg:pl-0"
+                  className="relative z-30 order-1 mx-auto w-full max-w-none will-change-transform lg:col-span-7 lg:col-start-6 lg:pl-8"
                 >
-                  <h1 className="font-display text-[clamp(1.85rem,3vw,2.85rem)] font-bold leading-[1.08] tracking-tight text-white">
-                    <span className="block sm:whitespace-nowrap">Driving Digital</span>
-                    <span className="block sm:whitespace-nowrap">Transformation with</span>
-                    <span className="block sm:whitespace-nowrap text-[#F58220]">Advanced IT &amp; Cloud</span>
-                    <span className="block sm:whitespace-nowrap text-[#F58220]">Services</span>
+                  <h1 className="font-display text-[clamp(2.15rem,3.15vw,3.2rem)] font-bold leading-[0.99] tracking-[-0.04em] text-white">
+                    <span className="block">Driving Digital</span>
+                    <span className="block">Transformation with</span>
+                    <span className="block text-[#F58220]">Advanced IT &amp; Cloud</span>
+                    <span className="block text-[#F58220]">Services</span>
                   </h1>
 
-                  <p className="mt-4 font-display text-[14.5px] font-medium tracking-tight text-slate-200 sm:text-[17px]">
-                    Empowering Innovation Across{' '}
-                    <span className="font-semibold text-[#F58220]">Commercial Sectors</span>
+                  <p className="mt-5 flex max-w-[560px] items-center gap-4 border-l-[3px] border-[#F58220] pl-5 font-display text-[17px] font-medium leading-[1.35] tracking-tight text-slate-200 sm:text-[21px]">
+                    <span>
+                      Empowering Innovation Across{' '}
+                      <span className="font-semibold text-[#F58220]">Commercial Sectors</span>
+                    </span>
                   </p>
 
-                  <div className="mt-7 flex flex-wrap items-center gap-4">
+                  <div className="mt-8 flex flex-wrap items-center gap-4 sm:gap-5">
                     <a
                       href="#services"
-                      className="group inline-flex items-center gap-2 rounded-full border border-[#EA7B24]/90 bg-[#080F1E]/85 px-6 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_0_22px_rgba(234,123,36,0.22)] transition-all duration-200 hover:bg-[#EA7B24] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA7B24] whitespace-nowrap shrink-0"
+                      className="group inline-flex min-h-[50px] items-center gap-3 rounded-full border border-[#EA7B24]/90 bg-[#080F1E]/85 px-8 py-3 text-base font-semibold text-white shadow-[0_0_22px_rgba(234,123,36,0.22)] transition-all duration-200 hover:bg-[#EA7B24] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA7B24] whitespace-nowrap shrink-0"
                     >
                       <span>Explore Now</span>
                       <svg
@@ -722,7 +623,7 @@ export function HeroSection({ onOpenInquiry }: HeroSectionProps) {
                     <button
                       type="button"
                       onClick={() => onOpenInquiry('General Advisory')}
-                      className="inline-flex items-center justify-center rounded-full border border-white/12 bg-[#1D2534]/90 px-7 py-2.5 text-[13.5px] font-semibold text-slate-100 transition-colors hover:border-white/25 hover:bg-[#273247] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-white/12 bg-[#1D2534]/90 px-9 py-3 text-base font-semibold text-slate-100 transition-colors hover:border-white/25 hover:bg-[#273247] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <span>Get Started</span>
                     </button>
